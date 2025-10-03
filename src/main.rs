@@ -1,12 +1,13 @@
 use clap::Parser;
+use std::fs::read_to_string;
 
 /// Simple program to greet a person
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
 struct Args {
     /// Name of the person to greet
-    #[arg(short, long)]
-    name: String,
+    #[arg(id = "path", default_value_t = String::from("."))]
+    path: String,
 
     /// Number of times to greet
     #[arg(short, long, default_value_t = 1)]
@@ -16,21 +17,11 @@ struct Args {
 fn main() {
     let args = Args::parse();
 
-    for _ in 0..args.count {
-        println!("Hello {}!", args.name);
-    }
-}
+    println!("Looking in {}!", args.path);
 
-fn add(a: u32, b: u32) -> u32 {
-    a + b
-}
+    let file_path = String::from("tests/data/tanya-marnikova.char.md");
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+    let result = read_to_string(file_path);
 
-    #[test]
-    fn test_add() {
-        assert_eq!(add(5, 3), 8)
-    }
+    println!("{}", result.unwrap());
 }
